@@ -4,10 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Twin Pregnancy App — week-by-week, made for twins</title>
-  <meta name="description" content="A calm, private, week-by-week pregnancy companion built just for twins. Local-first, offline, free, no ads. Coming to Google Play.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="A calm, private, week-by-week pregnancy companion built just for twins. Local-first, offline, no ads. Free on Google Play.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -31,7 +28,7 @@
         "@type": "WebSite",
         "name": "Twin Pregnancy App",
         "url": "https://twinpregnancyapp.com/",
-        "description": "A calm, private, week-by-week pregnancy companion built just for twins. Local-first, offline, free, no ads. Coming to Google Play.",
+        "description": "A calm, private, week-by-week pregnancy companion built just for twins. Local-first, offline, no ads. Free on Google Play.",
         "inLanguage": "en",
         "publisher": {
           "@type": "Organization",
@@ -44,6 +41,13 @@
         "name": "Twin Pregnancy App",
         "url": "https://twinpregnancyapp.com/",
         "logo": "https://twinpregnancyapp.com/og-image.png"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Twin Pregnancy App",
+        "operatingSystem": "Android",
+        "applicationCategory": "HealthApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     ]
   }
@@ -76,7 +80,7 @@
         <h1>Your twin pregnancy, week by week.</h1>
         <p class="lead">A calm, private companion that follows both babies through every week, with per-twin sizes, double planning, and reassuring guidance. Local-first, offline, free, no ads.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#cta">Coming to Google Play</a>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp" rel="noopener" target="_blank" data-play-cta>Get it on Google Play</a>
           <a class="btn btn-ghost" href="#features">See what's inside</a>
         </div>
       </div>
@@ -178,10 +182,13 @@
     <section id="cta" class="surface">
       <div class="wrap">
         <div class="section-lead">
-          <h2>Coming to Google Play</h2>
+          <h2 data-play-title>Free on Google Play</h2>
           <p>Android first, with iOS and an installable web app to follow. Private by design, with no accounts, no servers, and nothing to sign up for.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#cta">Coming to Google Play</a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp" rel="noopener" target="_blank" data-play-cta>Get it on Google Play</a>
+            <a class="play-badge" data-play-badge href="https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp" rel="noopener" target="_blank">
+              <img src="assets/google-play-badge.png" alt="Get it on Google Play" height="78" width="202">
+            </a>
           </div>
         </div>
       </div>
@@ -201,9 +208,30 @@
         <a href="privacy/">Privacy Policy</a>
         <a href="support/">Support</a>
       </div>
-      <p class="disclosure">As an Amazon Associate, the app earns from qualifying purchases. Some in-app product suggestions link to Amazon and may earn a small commission at no extra cost to you. Twin Pregnancy App provides general information only and is not medical advice; talk to your provider.</p>
+      <p class="disclosure">As an Amazon Associate, the app earns from qualifying purchases. Some in-app product suggestions link to Amazon US and may earn a small commission at no extra cost to you. Twin Pregnancy App provides general information only and is not medical advice; talk to your provider.</p>
+      <p class="muted">Google Play and the Google Play logo are trademarks of Google LLC.</p>
       <p class="muted">© 2026 Twin Pregnancy App</p>
     </div>
   </footer>
+  <script>
+    // Live on Google Play since 9 Nov 2026. The page text above already says so; this keeps the links in step.
+    const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp';
+    const PLAY_LIVE = true;
+    if (PLAY_LIVE) {
+      for (const a of document.querySelectorAll('[data-play-cta]')) {
+        a.href = PLAY_URL;
+        a.rel = 'noopener';
+        a.target = '_blank';
+        a.textContent = 'Get it on Google Play';
+      }
+      const title = document.querySelector('[data-play-title]');
+      if (title) title.textContent = 'Free on Google Play';
+      const badge = document.querySelector('[data-play-badge]');
+      if (badge) {
+        badge.href = PLAY_URL;
+        badge.hidden = false;
+      }
+    }
+  </script>
 </body>
 </html>
