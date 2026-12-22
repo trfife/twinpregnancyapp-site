@@ -80,7 +80,7 @@
         <h1>Your twin pregnancy, week by week.</h1>
         <p class="lead">A calm, private companion that follows both babies through every week, with per-twin sizes, double planning, and reassuring guidance. Local-first, offline, free, no ads.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp" rel="noopener" target="_blank" data-play-cta>Get it on Google Play</a>
+          <span class="btn btn-primary" data-play-cta>Back soon on Android</span>
           <a class="btn btn-ghost" href="#features">See what's inside</a>
         </div>
       </div>
@@ -182,13 +182,10 @@
     <section id="cta" class="surface">
       <div class="wrap">
         <div class="section-lead">
-          <h2 data-play-title>Free on Google Play</h2>
+          <h2 data-play-title>Back soon on Android</h2>
           <p>Android first, with iOS and an installable web app to follow. Private by design, with no accounts, no servers, and nothing to sign up for.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp" rel="noopener" target="_blank" data-play-cta>Get it on Google Play</a>
-            <a class="play-badge" data-play-badge href="https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp" rel="noopener" target="_blank">
-              <img src="assets/google-play-badge.png" alt="Get it on Google Play" height="78" width="202">
-            </a>
+            <span class="btn btn-primary" data-play-cta>Back soon on Android</span>
           </div>
         </div>
       </div>
@@ -214,9 +211,9 @@
     </div>
   </footer>
   <script>
-    // Live on Google Play since 9 Nov 2026. The page text above already says so; this keeps the links in step.
+    // Off Google Play since 16 Dec 2026. Set PLAY_LIVE to true and restore the buttons when it is back.
     const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.thomfife.twinpregnancyapp';
-    const PLAY_LIVE = true;
+    const PLAY_LIVE = false;
     if (PLAY_LIVE) {
       for (const a of document.querySelectorAll('[data-play-cta]')) {
         a.href = PLAY_URL;
